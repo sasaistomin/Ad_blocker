@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Переход заблокирован</title>
+  <link rel="icon" href="../icons/icon.svg">
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <main class="ticket">
+    <section class="screen">
+      <div class="screen-light" aria-hidden="true"></div>
+      <p class="kind">BolerForAd</p>
+      <h1>Сеанс рекламы отменён</h1>
+      <p class="lead">Страница пыталась перебросить вас на сайт рекламной сети. Переход остановлен — вернитесь назад, чтобы продолжить просмотр.</p>
+    </section>
+    <div class="tear" aria-hidden="true"></div>
+    <section class="stub">
+      <p class="addr-label">Заблокированный адрес</p>
+      <code id="url">—</code>
+      <div class="actions">
+        <button type="button" id="back" class="primary">Вернуться назад</button>
+        <button type="button" id="open" class="secondary">Всё равно открыть</button>
+      </div>
+    </section>
+  </main>
+  <script src="blocked.js"></script>
+</body>
+</html>

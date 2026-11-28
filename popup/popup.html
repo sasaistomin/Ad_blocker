@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BolerForAd</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="bar">
+    <img class="bar-logo" src="../icons/icon.svg" alt="" width="20" height="20">
+    <span class="bar-name">BolerForAd</span>
+    <label class="power" title="Включить или выключить расширение">
+      <input type="checkbox" id="opt-enabled" role="switch" aria-label="Расширение включено">
+      <span class="power-track" aria-hidden="true"><span class="power-knob"></span></span>
+    </label>
+  </header>
+
+  <!-- «Экран»: текущий сайт. Светится, когда защита работает. -->
+  <section class="screen" id="screen" data-state="idle" aria-live="polite">
+    <div class="screen-light" aria-hidden="true"></div>
+    <p class="screen-kind" id="site-kind">Сайт</p>
+    <h1 class="screen-host" id="site-host">—</h1>
+    <p class="screen-state"><span class="lamp" aria-hidden="true"></span><span id="site-state">Загрузка…</span></p>
+
+    <div class="mode" id="site-mode" role="radiogroup" aria-label="Режим для этого сайта">
+      <button type="button" data-mode="auto" role="radio">Авто</button>
+      <button type="button" data-mode="movie" role="radio">Киносайт</button>
+      <button type="button" data-mode="off" role="radio">Отключить</button>
+    </div>
+
+    <p class="reload" id="reload-hint" hidden>
+      <span>Обновите страницу, чтобы применить изменения.</span>
+      <button type="button" id="reload-btn">Обновить</button>
+    </p>
+  </section>
+
+  <div class="tear" aria-hidden="true"></div>
+
+  <section class="tally">
+    <div class="tally-head">
+      <h2>Заблокировано</h2>
+      <div class="scope" id="stats-scope" role="tablist" aria-label="Период">
+        <button type="button" data-scope="tab" role="tab">Вкладка</button>
+        <button type="button" data-scope="domain" role="tab">Сайт</button>
+        <button type="button" data-scope="session" role="tab">Сессия</button>
+      </div>
+    </div>
+
+    <div class="mix" id="mix" aria-hidden="true">
+      <span data-k="requests"></span><span data-k="elements"></span><span data-k="popups"></span><span data-k="ads"></span>
+    </div>
+
+    <ul class="tally-list">
+      <li data-k="requests"><i></i><span>Рекламные запросы</span><b id="st-requests">0</b></li>
+      <li data-k="elements"><i></i><span>Баннеры и блоки</span><b id="st-elements">0</b></li>
+      <li data-k="popups"><i></i><span>Попапы и редиректы</span><b id="st-popups">0</b></li>
+      <li data-k="ads"><i></i><span>Видеореклама</span><b id="st-ads">0</b></li>
+    </ul>
+
+    <button type="button" class="quiet" id="reset-btn">Сбросить счётчики сайта</button>
+  </section>
+
+  <section class="prefs">
+    <h2>Защита</h2>
+    <label class="pref">
+      <span class="pref-text">
+        <span class="pref-title">YouTube</span>
+        <span class="pref-sub">Видеореклама, баннеры, промо в ленте</span>
+      </span>
+      <input type="checkbox" id="opt-youtube" role="switch">
+    </label>
+    <label class="pref">
+      <span class="pref-text">
+        <span class="pref-title">Сайты с фильмами</span>
+        <span class="pref-sub">uakinogo.io и другие онлайн-кинотеатры</span>
+      </span>
+      <input type="checkbox" id="opt-movies" role="switch">
+    </label>
+
+    <details class="more">
+      <summary>Тонкие настройки</summary>
+      <label class="pref">
+        <span class="pref-text">
+          <span class="pref-title">Вырезать рекламу из плеера YouTube</span>
+          <span class="pref-sub">Выключите, если видео перестало запускаться</span>
+        </span>
+        <input type="checkbox" id="opt-ytStripPlayerAds" role="switch">
+      </label>
+      <label class="pref">
+        <span class="pref-text">
+          <span class="pref-title">Рекламные сети на других сайтах</span>
+          <span class="pref-sub">Только запросы, страницы не меняются</span>
+        </span>
+        <input type="checkbox" id="opt-generalNetwork" role="switch">
+      </label>
+      <label class="pref">
+        <span class="pref-text">
+          <span class="pref-title">Находить киносайты самому</span>
+          <span class="pref-sub">По встроенному видеоплееру</span>
+        </span>
+        <input type="checkbox" id="opt-autoDetect" role="switch">
+      </label>
+      <label class="pref">
+        <span class="pref-text">
+          <span class="pref-title">Закрывать вкладки-попандеры</span>
+          <span class="pref-sub">Вкладки, которые киносайт открыл без вашего клика</span>
+        </span>
+        <input type="checkbox" id="opt-closePopunders" role="switch">
+      </label>
+      <label class="pref">
+        <span class="pref-text">
+          <span class="pref-title">Не давать рекламе ставить паузу</span>
+          <span class="pref-sub">Продолжает фильм, если его остановил оверлей</span>
+        </span>
+        <input type="checkbox" id="opt-antiPause" role="switch">
+      </label>
+      <button type="button" class="quiet danger" id="reset-all">Сбросить всю статистику</button>
+    </details>
+  </section>
+
+  <footer class="foot">Работает только в вашем браузере, без телеметрии. <span id="version"></span></footer>
+
+  <script src="../common/rules.js"></script>
+  <script src="../common/engine.js"></script>
+  <script src="../common/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

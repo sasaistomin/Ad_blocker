@@ -1,0 +1,370 @@
+/*
+ * BolerForAd popup — «билет в кино».
+ * Экран (текущий сайт) — единственный яркий элемент: он светится светом проектора,
+ * когда защита работает, и гаснет, когда нет. Всё остальное — тихое и ровное.
+ */
+:root {
+  --paper: #eef0f4;      /* серебро экрана / фон */
+  --paper-2: #e3e6ec;    /* подложки внутри фона */
+  --ink: #1b1d2a;        /* текст, «зал» экрана */
+  --ink-soft: #5d6173;   /* вторичный текст */
+  --rule: #d3d7e0;       /* линии */
+  --curtain: #b0213a;    /* бархат занавеса — акцент, «выключено здесь» */
+  --lamp: #f2b33d;       /* свет проектора — «работает» */
+  --hall: #1b1d2a;       /* экран: тёмный зал */
+  --hall-text: #f3f1ea;
+  --hall-soft: #a7aabb;
+  --hall-line: rgba(255, 255, 255, .12);
+
+  --c-requests: #b0213a;
+  --c-elements: #e29a2c;
+  --c-popups: #4f6d9a;
+  --c-ads: #7a4e8c;
+
+  --display: "Bahnschrift SemiCondensed", "Bahnschrift", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+  --text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14151e;
+    --paper-2: #1c1e2a;
+    --ink: #e9e9ef;
+    --ink-soft: #9a9db0;
+    --rule: #2a2d3c;
+    --curtain: #e04a60;
+    --lamp: #f5c25a;
+    --hall: #08090e;
+    --hall-line: rgba(255, 255, 255, .09);
+    --c-requests: #e04a60;
+    --c-elements: #f0b04a;
+    --c-popups: #7896c6;
+    --c-ads: #a77bba;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); }
+
+body {
+  margin: 0;
+  width: 360px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 13px/1.4 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+
+h2 {
+  margin: 0;
+  font: 600 15px/1.2 var(--display);
+  letter-spacing: .01em;
+}
+
+/* ------------------------------------------------------------------ шапка */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px 10px;
+}
+.bar-name { flex: 1; font: 600 15px/1 var(--display); letter-spacing: .02em; }
+
+.power { position: relative; display: inline-flex; cursor: pointer; }
+.power input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.power-track {
+  width: 42px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--rule);
+  padding: 3px;
+  transition: background .2s;
+}
+.power-knob {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+  transition: transform .2s;
+}
+.power input:checked + .power-track { background: var(--curtain); }
+.power input:checked + .power-track .power-knob { transform: translateX(18px); }
+.power input:focus-visible + .power-track { outline: 2px solid var(--lamp); outline-offset: 2px; }
+
+/* ------------------------------------------------------------------ экран */
+.screen {
+  position: relative;
+  margin: 0 12px;
+  padding: 18px 16px 14px;
+  border-radius: 14px 14px 4px 4px;
+  background: var(--hall);
+  color: var(--hall-text);
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: inset 0 0 0 1px var(--hall-line);
+}
+
+/* Луч проектора сверху: виден только когда защита работает. */
+.screen-light {
+  position: absolute;
+  inset: -40% -10% auto;
+  height: 150%;
+  z-index: -1;
+  background:
+    radial-gradient(42% 48% at 50% 0%, color-mix(in srgb, var(--lamp) 70%, transparent), transparent 72%),
+    radial-gradient(95% 70% at 50% 0%, color-mix(in srgb, var(--lamp) 22%, transparent), transparent 85%);
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+.screen[data-state="on"] .screen-light { opacity: 1; }
+.screen[data-state="net"] .screen-light { opacity: .45; }
+
+.screen-kind {
+  margin: 0 0 2px;
+  font-size: 12px;
+  color: var(--hall-soft);
+}
+
+.screen-host {
+  margin: 0;
+  font: 600 28px/1.1 var(--display);
+  letter-spacing: .005em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.screen-host.long { font-size: 22px; }
+.screen-host.xlong { font-size: 18px; }
+
+.screen-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 14px;
+  font-size: 13px;
+}
+.lamp {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--hall-soft);
+}
+.screen[data-state="on"] .lamp,
+.screen[data-state="net"] .lamp { background: var(--lamp); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lamp) 25%, transparent); }
+.screen[data-state="paused"] .lamp { background: var(--curtain); }
+.screen[data-state="off"] { color: var(--hall-soft); }
+.screen[data-state="off"] .screen-host { color: var(--hall-soft); }
+
+/* Режим сайта: три кнопки-места в ряду */
+.mode {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid var(--hall-line);
+}
+.mode button {
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 4px;
+  background: transparent;
+  color: var(--hall-soft);
+  font-size: 12.5px;
+  transition: background .15s, color .15s;
+}
+.mode button:not(:disabled):hover { color: var(--hall-text); }
+.mode button[aria-checked="true"] { background: var(--hall-text); color: var(--hall); font-weight: 600; }
+.mode button[data-mode="off"][aria-checked="true"] { background: var(--curtain); color: #fff; }
+.mode button:disabled { opacity: .35; }
+
+.reload {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--lamp);
+}
+.reload[hidden] { display: none; }
+.reload button {
+  flex: none;
+  border: 1px solid color-mix(in srgb, var(--lamp) 60%, transparent);
+  background: transparent;
+  color: var(--lamp);
+  border-radius: 7px;
+  padding: 3px 10px;
+}
+
+/* ------------------------------------------------------------- линия отрыва */
+/* Билет: верх — этот сайт, низ — общая статистика и настройки. */
+.tear {
+  position: relative;
+  height: 14px;
+  margin: 0 12px;
+  background:
+    radial-gradient(circle at 0 50%, var(--paper) 6px, transparent 6.5px) left / 50% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, var(--paper) 6px, transparent 6.5px) right / 50% 100% no-repeat,
+    var(--paper-2);
+}
+.tear::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 50%;
+  border-top: 2px dashed var(--rule);
+}
+
+/* ------------------------------------------------------------- статистика */
+.tally {
+  margin: 0 12px;
+  padding: 10px 14px 12px;
+  background: var(--paper-2);
+  border-radius: 4px 4px 14px 14px;
+}
+.tally-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.scope { display: flex; gap: 2px; }
+.scope button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.scope button[aria-selected="true"] { background: var(--paper); color: var(--ink); font-weight: 600; }
+
+.mix {
+  display: flex;
+  height: 6px;
+  margin: 12px 0 8px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--rule);
+  gap: 2px;
+}
+.mix span { display: block; height: 100%; width: 0; transition: width .35s ease; }
+.mix [data-k="requests"] { background: var(--c-requests); }
+.mix [data-k="elements"] { background: var(--c-elements); }
+.mix [data-k="popups"] { background: var(--c-popups); }
+.mix [data-k="ads"] { background: var(--c-ads); }
+
+.tally-list { list-style: none; margin: 0; padding: 0; }
+.tally-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0;
+}
+.tally-list i { width: 8px; height: 8px; border-radius: 2px; flex: none; align-self: center; }
+.tally-list [data-k="requests"] i { background: var(--c-requests); }
+.tally-list [data-k="elements"] i { background: var(--c-elements); }
+.tally-list [data-k="popups"] i { background: var(--c-popups); }
+.tally-list [data-k="ads"] i { background: var(--c-ads); }
+.tally-list span { flex: 1; color: var(--ink-soft); }
+.tally-list b {
+  font: 600 16px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  min-width: 3ch;
+  text-align: right;
+}
+.tally-list li.zero b { color: var(--ink-soft); font-weight: 400; }
+
+.quiet {
+  display: block;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.quiet:not(:disabled):hover { color: var(--ink); }
+.quiet:disabled { opacity: .4; text-decoration: none; }
+.quiet.danger:hover { color: var(--curtain); }
+
+/* ------------------------------------------------------------- настройки */
+.prefs { padding: 16px 16px 4px; }
+.prefs > h2 { margin-bottom: 4px; }
+
+.pref {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+}
+.pref-text { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.pref-title { font-weight: 500; }
+.pref-sub { font-size: 11.5px; color: var(--ink-soft); }
+
+/* Переключатели — нативные checkbox без лишней разметки. */
+.pref input {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--rule);
+  cursor: pointer;
+  transition: background .2s;
+}
+.pref input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+  transition: transform .2s;
+}
+.pref input:checked { background: var(--ink); }
+.pref input:checked::after { transform: translateX(14px); }
+.pref input:disabled { opacity: .4; cursor: default; }
+@media (prefers-color-scheme: dark) {
+  .pref input:checked { background: var(--lamp); }
+  .pref input:checked::after { background: var(--hall); }
+}
+
+.more summary {
+  padding: 10px 0 4px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  list-style-position: inside;
+}
+.more summary:hover { color: var(--ink); }
+.more .quiet { margin: 10px 0 4px; }
+
+.foot {
+  padding: 10px 16px 14px;
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
+body.disabled .prefs .pref { opacity: .55; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

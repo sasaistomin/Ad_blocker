@@ -1,0 +1,89 @@
+{
+  "manifest_version": 2,
+  "name": "BolerForAd — блокировщик рекламы для YouTube и киносайтов",
+  "short_name": "BolerForAd",
+  "version": "1.1.2",
+  "description": "Локальная блокировка рекламы на YouTube и онлайн-кинотеатрах (uakinogo.io и др.): сетевые фильтры, скрытие баннеров, пропуск видеорекламы, защита от попапов. Без серверов и телеметрии.",
+  "author": "BolerForAd",
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "bolerforad@local.extension",
+      "strict_min_version": "115.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+
+  "permissions": [
+    "storage",
+    "tabs",
+    "webRequest",
+    "webRequestBlocking",
+    "<all_urls>"
+  ],
+
+  "background": {
+    "scripts": [
+      "common/rules.js",
+      "common/engine.js",
+      "common/storage.js",
+      "background/background.js"
+    ]
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "*://youtube.com/*",
+        "*://*.youtube.com/*",
+        "*://*.youtube-nocookie.com/*"
+      ],
+      "js": [
+        "common/rules.js",
+        "common/engine.js",
+        "content/common.js",
+        "content/youtube.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "exclude_matches": [
+        "*://youtube.com/*",
+        "*://*.youtube.com/*",
+        "*://*.youtube-nocookie.com/*"
+      ],
+      "js": [
+        "common/rules.js",
+        "common/engine.js",
+        "content/common.js",
+        "content/movies.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+
+  "browser_action": {
+    "default_title": "BolerForAd",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon.svg",
+      "32": "icons/icon.svg"
+    },
+    "browser_style": false
+  },
+
+  "web_accessible_resources": [
+    "pages/blocked.html"
+  ]
+}
