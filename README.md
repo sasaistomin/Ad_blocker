@@ -54,6 +54,24 @@
 
 Firefox 115 или новее, на компьютере (Windows, macOS, Linux).
 
+### Через терминал (macOS, Linux)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/sasaistomin/BolerForAd/main/install.sh | sh
+```
+
+Скрипт скачивает расширение в `~/.bolerforad`, собирает `.xpi` и печатает, как подключить его в Firefox. Путь к `manifest.json` он кладёт в буфер обмена. Если в **Releases** есть подписанный `.xpi`, скрипт скачивает и его. Повторный запуск обновляет расширение.
+
+Сразу открыть Firefox с расширением (нужен Node.js, используется `web-ext run`):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/sasaistomin/BolerForAd/main/install.sh | sh -s -- --run
+```
+
+Другие параметры: `--dir ПУТЬ` (другой каталог), `--ref ВЕТКА_ИЛИ_ТЕГ`, `--source` (не брать релиз, собрать из исходников), `--uninstall`, `--help`.
+
+Без `curl | sh`: `git clone https://github.com/sasaistomin/BolerForAd.git` и дальше способ 1 или 3.
+
 ### Способ 1. Быстро попробовать (до перезапуска Firefox)
 
 1. Скачайте проект: зелёная кнопка **Code → Download ZIP** на GitHub. Распакуйте архив.
@@ -175,6 +193,7 @@ tests/                     тесты: unit, smoke, sanity, regression, security
   RTM.csv, rtm.json        матрица трассируемости требований
   helpers/                 имитация API Firefox, драйвер Firefox (WebDriver BiDi), фикстуры
 tools/build.sh             тесты + сборка dist/bolerforad-<версия>.xpi
+install.sh                 установка через терминал: curl … | sh
 package.json               команды npm для тестов (зависимостей нет)
 docs/                      скриншоты для README
 ```

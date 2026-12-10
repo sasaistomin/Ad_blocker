@@ -368,3 +368,47 @@ body.disabled .prefs .pref { opacity: .55; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* ------------------------------------------------------------------ телефон */
+/*
+ * Firefox для Android открывает popup на весь экран: убираем фиксированную ширину,
+ * увеличиваем шрифт и цели нажатия (не меньше 44 px). Класс .mobile ставит popup.js
+ * по runtime.getPlatformInfo(); (pointer: coarse) — запасной вариант для сенсорных экранов.
+ */
+body.mobile {
+  width: auto;
+  min-height: 100vh;
+  padding: 0 max(0px, calc((100vw - 560px) / 2)) env(safe-area-inset-bottom);
+  font-size: 15px;
+}
+body.mobile .bar { padding: 16px 16px 12px; }
+body.mobile .bar-name { font-size: 17px; }
+body.mobile .screen { padding: 22px 18px 16px; }
+body.mobile .screen-host { font-size: 34px; }
+body.mobile .screen-host.long { font-size: 26px; }
+body.mobile .screen-host.xlong { font-size: 21px; }
+body.mobile .screen-kind,
+body.mobile .screen-state { font-size: 14px; }
+body.mobile .tally-list li { padding: 7px 0; }
+body.mobile .tally-list b { font-size: 19px; }
+body.mobile .pref-sub { font-size: 13px; }
+body.mobile .foot { font-size: 12px; }
+
+body.mobile .mode button,
+body.mobile .reload button { min-height: 44px; font-size: 14px; }
+body.mobile .scope button { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+body.mobile .pref { min-height: 60px; padding: 12px 0; }
+body.mobile .more summary { padding: 14px 0 8px; }
+body.mobile .quiet { padding: 10px 0; }
+body.mobile .power-track { width: 50px; height: 30px; border-radius: 15px; }
+body.mobile .power-knob { width: 24px; height: 24px; }
+body.mobile .power input:checked + .power-track .power-knob { transform: translateX(20px); }
+body.mobile .pref input { width: 46px; height: 28px; border-radius: 14px; }
+body.mobile .pref input::after { width: 22px; height: 22px; }
+body.mobile .pref input:checked::after { transform: translateX(18px); }
+
+@media (pointer: coarse) {
+  .mode button { min-height: 40px; }
+  .scope button { min-height: 32px; }
+  .pref { min-height: 52px; }
+}

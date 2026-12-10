@@ -175,12 +175,25 @@ function scheduleBadge(tabId) {
     if (!t) return;
     const c = t.counts;
     const text = settings.enabled ? formatBadge(c.requests + c.elements + c.popups + c.ads) : '';
-    api.browserAction.setBadgeText({ tabId, text }).catch(() => {});
+    badge('setBadgeText', { tabId, text });
   }, 400));
 }
 
-api.browserAction.setBadgeBackgroundColor({ color: '#d92d3a' }).catch(() => {});
-if (api.browserAction.setBadgeTextColor) api.browserAction.setBadgeTextColor({ color: '#ffffff' }).catch(() => {});
+/**
+ * Безопасный вызов API бейджа. В Firefox для Android часть методов browserAction
+ * может отсутствовать: прямой вызов бросил бы TypeError и остановил бы весь background.
+ */
+function badge(method, details) {
+  const ba = api.browserAction;
+  if (!ba || typeof ba[method] !== 'function') return;
+  try {
+    const r = ba[method](details);
+    if (r && typeof r.catch === 'function') r.catch(() => {});
+  } catch (_) { /* метод не поддерживается на этой платформе */ }
+}
+
+badge('setBadgeBackgroundColor', { color: '#d92d3a' });
+badge('setBadgeTextColor', { color: '#ffffff' });
 
 // ---------------------------------------------------------------------------
 // Сетевая фильтрация

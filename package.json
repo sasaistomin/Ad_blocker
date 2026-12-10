@@ -1,6 +1,6 @@
 {
   "name": "bolerforad",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "private": true,
   "description": "Блокировщик рекламы для Firefox: YouTube и сайты с фильмами (uakinogo.io и др.)",
   "license": "MIT",

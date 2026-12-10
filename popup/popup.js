@@ -170,8 +170,17 @@
   });
 
   // ---------------------------------------------------------------- старт
+  /** Firefox для Android: popup открывается на весь экран — включаем мобильную вёрстку. */
+  async function detectMobile() {
+    try {
+      const info = api.runtime.getPlatformInfo ? await api.runtime.getPlatformInfo() : null;
+      if (info && info.os === 'android') document.body.classList.add('mobile');
+    } catch (_) { /* noop */ }
+  }
+
   (async function init() {
     $('version').textContent = 'v' + api.runtime.getManifest().version;
+    await detectMobile();
     try {
       [tab] = await api.tabs.query({ active: true, currentWindow: true });
     } catch (_) {

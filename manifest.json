@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "BolerForAd — блокировщик рекламы для YouTube и киносайтов",
   "short_name": "BolerForAd",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Локальная блокировка рекламы на YouTube и онлайн-кинотеатрах (uakinogo.io и др.): сетевые фильтры, скрытие баннеров, пропуск видеорекламы, защита от попапов. Без серверов и телеметрии.",
   "author": "BolerForAd",
 
@@ -13,6 +13,9 @@
       "data_collection_permissions": {
         "required": ["none"]
       }
+    },
+    "gecko_android": {
+      "strict_min_version": "120.0"
     }
   },
 
