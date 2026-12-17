@@ -1,5 +1,5 @@
 /*
- * BolerForAd — «движок» правил: чистые функции без обращения к WebExtension API.
+ * Ad Blocker — «движок» правил: чистые функции без обращения к WebExtension API.
  * Используется в background, content scripts и popup; тестируется в Node (tools/test.js).
  */
 (function (root) {

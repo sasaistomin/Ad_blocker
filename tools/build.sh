@@ -1,12 +1,12 @@
 #!/usr/bin/env sh
-# Собирает расширение в dist/bolerforad-<версия>.xpi (обычный zip с manifest.json в корне).
+# Собирает расширение в dist/ad-blocker-<версия>.xpi (обычный zip с manifest.json в корне).
 # Использование: sh tools/build.sh
 set -eu
 
 cd "$(dirname "$0")/.."
 
 VERSION=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' manifest.json | head -n 1)
-OUT="dist/bolerforad-${VERSION}.xpi"
+OUT="dist/ad-blocker-${VERSION}.xpi"
 
 node --test tests/unit.test.js tests/smoke.test.js tests/sanity.test.js tests/regression.test.js tests/security.test.js
 

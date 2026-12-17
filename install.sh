@@ -1,12 +1,12 @@
 #!/usr/bin/env sh
-# BolerForAd — установка через терминал (macOS, Linux).
+# Ad Blocker — установка через терминал (macOS, Linux).
 #
-#   curl -fsSL https://raw.githubusercontent.com/sasaistomin/BolerForAd/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/sasaistomin/Ad_blocker/main/install.sh | sh
 #
 # Параметры передаются после «sh -s --»:
 #   curl -fsSL .../install.sh | sh -s -- --run
 #
-#   --dir ПУТЬ     куда ставить (по умолчанию ~/.bolerforad или $BOLERFORAD_DIR)
+#   --dir ПУТЬ     куда ставить (по умолчанию ~/.ad-blocker или $AD_BLOCKER_DIR)
 #   --ref ВЕТКА    ветка или тег на GitHub (по умолчанию последний релиз, иначе main)
 #   --source       не брать подписанный .xpi из релиза, всегда собирать из исходников
 #   --run          сразу запустить Firefox с расширением (нужен Node.js: npx web-ext run)
@@ -16,8 +16,8 @@
 # Повторный запуск обновляет расширение до свежей версии.
 set -eu
 
-REPO="sasaistomin/BolerForAd"
-DIR="${BOLERFORAD_DIR:-$HOME/.bolerforad}"
+REPO="sasaistomin/Ad_blocker"
+DIR="${AD_BLOCKER_DIR:-${BOLERFORAD_DIR:-$HOME/.ad-blocker}}"
 REF=""
 SOURCE_ONLY=0
 RUN=0
@@ -29,12 +29,12 @@ die()  { printf '\033[1;31mОшибка:\033[0m %s\n' "$*" >&2; exit 1; }
 
 usage() {
   cat <<'EOF'
-BolerForAd — установка через терминал (macOS, Linux)
+Ad Blocker — установка через терминал (macOS, Linux)
 
-  curl -fsSL https://raw.githubusercontent.com/sasaistomin/BolerForAd/main/install.sh | sh
+  curl -fsSL https://raw.githubusercontent.com/sasaistomin/Ad_blocker/main/install.sh | sh
   curl -fsSL .../install.sh | sh -s -- [параметры]
 
-  --dir ПУТЬ     куда ставить (по умолчанию ~/.bolerforad или $BOLERFORAD_DIR)
+  --dir ПУТЬ     куда ставить (по умолчанию ~/.ad-blocker или $AD_BLOCKER_DIR)
   --ref ВЕТКА    ветка или тег на GitHub (по умолчанию последний релиз, иначе main)
   --source       не брать подписанный .xpi из релиза, всегда собирать из исходников
   --run          сразу запустить Firefox с расширением (нужен Node.js)
@@ -66,7 +66,7 @@ if [ "$UNINSTALL" -eq 1 ]; then
   else
     say "Нечего удалять: $DIR не существует"
   fi
-  say "Само расширение удалите в Firefox: about:addons → BolerForAd → «Удалить»."
+  say "Само расширение удалите в Firefox: about:addons → Ad Blocker → «Удалить»."
   exit 0
 fi
 
@@ -82,7 +82,7 @@ else
 fi
 command -v tar >/dev/null 2>&1 || die "нужен tar"
 
-TMP=$(mktemp -d 2>/dev/null || mktemp -d -t bolerforad)
+TMP=$(mktemp -d 2>/dev/null || mktemp -d -t ad-blocker)
 trap 'rm -rf "$TMP"' EXIT INT TERM
 
 mkdir -p "$DIR"
@@ -124,8 +124,8 @@ SRC="$DIR/src"
 VERSION=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$SRC/manifest.json" | head -n 1)
 
 # ---------------------------------------------------------------- сборка .xpi
-XPI="$DIR/bolerforad-${VERSION}-unsigned.xpi"
-rm -f "$DIR"/bolerforad-*-unsigned.xpi
+XPI="$DIR/ad-blocker-${VERSION}-unsigned.xpi"
+rm -f "$DIR"/ad-blocker-*-unsigned.xpi
 PARTS="manifest.json background common content icons pages popup"
 if command -v zip >/dev/null 2>&1; then
   (cd "$SRC" && zip -r -q -X "$XPI" $PARTS -x '*.DS_Store')
@@ -136,7 +136,7 @@ else
   XPI=""
 fi
 
-say "BolerForAd $VERSION скачан в $DIR"
+say "Ad Blocker $VERSION скачан в $DIR"
 
 # ---------------------------------------------------------------- запуск
 if [ "$RUN" -eq 1 ]; then

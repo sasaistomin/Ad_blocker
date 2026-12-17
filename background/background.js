@@ -1,5 +1,5 @@
 /*
- * BolerForAd — фоновый скрипт.
+ * Ad Blocker — фоновый скрипт.
  *  - сетевая фильтрация (webRequest, blocking);
  *  - вырезание рекламы из ответов плеера YouTube (filterResponseData — только Firefox);
  *  - закрытие вкладок-попандеров и блокировка редиректов на рекламные домены;
@@ -13,7 +13,7 @@ const E = BFAEngine;
 const S = BFAStorage;
 
 const DEBUG = false;
-const log = (...a) => DEBUG && console.log('[BolerForAd]', ...a);
+const log = (...a) => DEBUG && console.log('[Ad Blocker]', ...a);
 
 // ---------------------------------------------------------------------------
 // Состояние

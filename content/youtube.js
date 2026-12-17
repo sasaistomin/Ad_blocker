@@ -1,5 +1,5 @@
 /*
- * BolerForAd — content script для YouTube (www/m/music, embed-плееры в iframe).
+ * Ad Blocker — content script для YouTube (www/m/music, embed-плееры в iframe).
  *
  *  1. Хуки в контексте страницы (Firefox Xray: wrappedJSObject + exportFunction):
  *     вырезают рекламные ключи из ytInitialPlayerResponse и результатов JSON.parse.
@@ -56,7 +56,7 @@
         }, page)
       });
     } catch (e) {
-      console.debug('[BolerForAd] ytInitialPlayerResponse hook failed', e);
+      console.debug('[Ad Blocker] ytInitialPlayerResponse hook failed', e);
     }
 
     // JSON.parse: дешёвая проверка нескольких ключей верхнего уровня.
@@ -69,7 +69,7 @@
         return res;
       }, pageJSON, { defineAs: 'parse' });
     } catch (e) {
-      console.debug('[BolerForAd] JSON.parse hook failed', e);
+      console.debug('[Ad Blocker] JSON.parse hook failed', e);
     }
   }
 
@@ -292,9 +292,9 @@
     try {
       mp.loadVideoById(id, at);
       C.count('ads', 1);
-      console.info('[BolerForAd] плеер показал «нет подключения» — видео перезапущено с', Math.round(at), 'с');
+      console.info('[Ad Blocker] плеер показал «нет подключения» — видео перезапущено с', Math.round(at), 'с');
     } catch (e) {
-      console.debug('[BolerForAd] recovery failed', e);
+      console.debug('[Ad Blocker] recovery failed', e);
     }
   }
 

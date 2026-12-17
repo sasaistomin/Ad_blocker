@@ -1,5 +1,5 @@
 /*
- * BolerForAd — content script для сайтов с фильмами (uakinogo.io и др.) и их плееров.
+ * Ad Blocker — content script для сайтов с фильмами (uakinogo.io и др.) и их плееров.
  * Запускается во всех фреймах (all_frames) на document_start, но включается только
  * если background подтвердил, что вкладка — киносайт (по списку, профилю, режиму
  * сайта или автоопределению).
@@ -91,7 +91,7 @@
         return origOpen.apply(page, args);
       }, page, { defineAs: 'open' });
     } catch (e) {
-      console.debug('[BolerForAd] window.open hook failed', e);
+      console.debug('[Ad Blocker] window.open hook failed', e);
     }
     // Попандеры часто создают <a target=_blank> вне DOM и вызывают a.click():
     // такое событие не всплывает до window, поэтому перехватываем сам метод.
@@ -111,7 +111,7 @@
         return origClick.call(this);
       }, proto, { defineAs: 'click' });
     } catch (e) {
-      console.debug('[BolerForAd] anchor.click hook failed', e);
+      console.debug('[Ad Blocker] anchor.click hook failed', e);
     }
   }
 

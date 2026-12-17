@@ -1,4 +1,4 @@
-# BolerForAd
+# Ad Blocker
 
 Блокировщик рекламы для **Firefox**, созданный для **YouTube** и **сайтов с фильмами**. Отдельно поддерживается [uakinogo.io](https://uakinogo.io).
 
@@ -57,34 +57,34 @@ Firefox 115 или новее, на компьютере (Windows, macOS, Linux)
 ### Через терминал (macOS, Linux)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sasaistomin/BolerForAd/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/sasaistomin/Ad_blocker/main/install.sh | sh
 ```
 
-Скрипт скачивает расширение в `~/.bolerforad`, собирает `.xpi` и печатает, как подключить его в Firefox. Путь к `manifest.json` он кладёт в буфер обмена. Если в **Releases** есть подписанный `.xpi`, скрипт скачивает и его. Повторный запуск обновляет расширение.
+Скрипт скачивает расширение в `~/.ad-blocker`, собирает `.xpi` и печатает, как подключить его в Firefox. Путь к `manifest.json` он кладёт в буфер обмена. Если в **Releases** есть подписанный `.xpi`, скрипт скачивает и его. Повторный запуск обновляет расширение.
 
 Сразу открыть Firefox с расширением (нужен Node.js, используется `web-ext run`):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sasaistomin/BolerForAd/main/install.sh | sh -s -- --run
+curl -fsSL https://raw.githubusercontent.com/sasaistomin/Ad_blocker/main/install.sh | sh -s -- --run
 ```
 
 Другие параметры: `--dir ПУТЬ` (другой каталог), `--ref ВЕТКА_ИЛИ_ТЕГ`, `--source` (не брать релиз, собрать из исходников), `--uninstall`, `--help`.
 
-Без `curl | sh`: `git clone https://github.com/sasaistomin/BolerForAd.git` и дальше способ 1 или 3.
+Без `curl | sh`: `git clone https://github.com/sasaistomin/Ad_blocker.git` и дальше способ 1 или 3.
 
 ### Способ 1. Быстро попробовать (до перезапуска Firefox)
 
 1. Скачайте проект: зелёная кнопка **Code → Download ZIP** на GitHub. Распакуйте архив.
 2. Откройте в Firefox адрес `about:debugging#/runtime/this-firefox`.
 3. Нажмите **«Загрузить временное дополнение…»** и выберите файл `manifest.json` из распакованной папки.
-4. Закрепите иконку на панели: значок пазла справа → ⚙ рядом с BolerForAd → **«Закрепить на панели»**.
+4. Закрепите иконку на панели: значок пазла справа → ⚙ рядом с Ad Blocker → **«Закрепить на панели»**.
 5. Обновите уже открытые вкладки.
 
 > После перезапуска Firefox временное дополнение исчезает, и шаги 2–3 придётся повторить. Для постоянной установки используйте способ 2 или 3.
 
 ### Способ 2. Постоянно, файлом .xpi из «Releases»
 
-Если в разделе **Releases** этого репозитория есть файл `bolerforad-<версия>.xpi`:
+Если в разделе **Releases** этого репозитория есть файл `ad-blocker-<версия>.xpi`:
 
 1. Откройте страницу релиза в Firefox и нажмите на файл `.xpi`.
 2. Firefox спросит, установить ли дополнение. Нажмите **«Добавить»**.
@@ -103,7 +103,7 @@ curl -fsSL https://raw.githubusercontent.com/sasaistomin/BolerForAd/main/install
 
 ## Как пользоваться
 
-Нажмите на иконку BolerForAd на панели.
+Нажмите на иконку Ad Blocker на панели.
 
 | Элемент | Что делает |
 |---|---|
@@ -192,7 +192,7 @@ tests/                     тесты: unit, smoke, sanity, regression, security
   README.md                описание всех тестов и RTM
   RTM.csv, rtm.json        матрица трассируемости требований
   helpers/                 имитация API Firefox, драйвер Firefox (WebDriver BiDi), фикстуры
-tools/build.sh             тесты + сборка dist/bolerforad-<версия>.xpi
+tools/build.sh             тесты + сборка dist/ad-blocker-<версия>.xpi
 install.sh                 установка через терминал: curl … | sh
 package.json               команды npm для тестов (зависимостей нет)
 docs/                      скриншоты для README
@@ -245,7 +245,7 @@ npx web-ext lint          # линтер Mozilla
 npx web-ext run           # Firefox с чистым профилем и автоперезагрузкой расширения
 ```
 
-Чтобы видеть в консоли фонового скрипта каждое срабатывание, откройте `about:debugging` → BolerForAd → **«Исследовать»** и поставьте `DEBUG = true` в `background/background.js`.
+Чтобы видеть в консоли фонового скрипта каждое срабатывание, откройте `about:debugging` → Ad Blocker → **«Исследовать»** и поставьте `DEBUG = true` в `background/background.js`.
 
 ### Как добавить сайт
 
@@ -270,7 +270,7 @@ npx web-ext run           # Firefox с чистым профилем и авто
 
 Чтобы пользователи могли поставить расширение в обычный Firefox:
 
-1. Замените `browser_specific_settings.gecko.id` в `manifest.json` на свой уникальный ID, например `bolerforad@ваш-ник`.
+1. Замените `browser_specific_settings.gecko.id` в `manifest.json` на свой уникальный ID, например `ad-blocker@ваш-ник`.
 2. Получите ключи API на [addons.mozilla.org/developers/addon/api/key](https://addons.mozilla.org/developers/addon/api/key/).
 3. Подпишите расширение без публикации в каталоге:
    ```bash

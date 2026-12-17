@@ -1,4 +1,4 @@
-/* BolerForAd — popup. */
+/* Ad Blocker — popup. */
 'use strict';
 
 (function () {

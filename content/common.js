@@ -1,5 +1,5 @@
 /*
- * BolerForAd — общие утилиты content scripts.
+ * Ad Blocker — общие утилиты content scripts.
  */
 (function (root) {
   'use strict';
@@ -55,7 +55,7 @@
       try {
         fn();
       } catch (e) {
-        console.warn('[BolerForAd]', e);
+        console.warn('[Ad Blocker]', e);
       }
     };
     // После дебаунса работа уходит в requestIdleCallback: скан не конкурирует

@@ -1,5 +1,5 @@
 /*
- * BolerForAd — обёртка над browser.storage.local.
+ * Ad Blocker — обёртка над browser.storage.local.
  * Нормализует настройки, подставляет значения по умолчанию и не падает,
  * если хранилище недоступно (например, приватное окно с ограничениями).
  */
@@ -41,7 +41,7 @@
       const res = await api.storage.local.get(key);
       return res ? res[key] : undefined;
     } catch (e) {
-      console.warn('[BolerForAd] storage.get failed', e);
+      console.warn('[Ad Blocker] storage.get failed', e);
       return undefined;
     }
   }
@@ -51,7 +51,7 @@
       await api.storage.local.set(obj);
       return true;
     } catch (e) {
-      console.warn('[BolerForAd] storage.set failed', e);
+      console.warn('[Ad Blocker] storage.set failed', e);
       return false;
     }
   }

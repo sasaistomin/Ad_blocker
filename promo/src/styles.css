@@ -1,0 +1,311 @@
+/* Ad Blocker promo — сцены. Цвета взяты из popup/popup.css. */
+:root {
+  --curtain: #b0213a;
+  --curtain-d: #e04a60;
+  --lamp: #f2b33d;
+  --hall: #1b1d2a;
+  --hall-deep: #12131c;
+  --hall-text: #f3f1ea;
+  --hall-soft: #a7aabb;
+  --paper: #eef0f4;
+  --c-requests: #b0213a;
+  --c-elements: #e29a2c;
+  --c-popups: #4f6d9a;
+  --c-ads: #7a4e8c;
+}
+
+html, body { margin: 0; background: #000; }
+body { width: 1080px; height: 1920px; overflow: hidden; }
+#stage {
+  position: relative; width: 1080px; height: 1920px; overflow: hidden;
+  background: var(--hall); color: var(--hall-text);
+  font-family: Inter, sans-serif; -webkit-font-smoothing: antialiased;
+}
+#stage * { box-sizing: border-box; }
+.cond { font-family: "Roboto Condensed", sans-serif; }
+.mono { font-family: "JetBrains Mono", monospace; }
+.abs { position: absolute; }
+.scene { position: absolute; inset: 0; display: none; }
+.acc { color: var(--lamp); }
+
+/* ---------------------------------------------------------------- фон */
+#bg { position: absolute; inset: 0; background: radial-gradient(120% 70% at 45% 0%, #262940 0%, #1b1d2a 55%, #101119 100%); }
+#beam {
+  position: absolute; left: -260px; width: 1500px; top: -760px; height: 1600px; opacity: 0;
+  background:
+    radial-gradient(38% 46% at 50% 0%, rgba(242, 179, 61, .55), transparent 72%),
+    radial-gradient(90% 70% at 50% 0%, rgba(242, 179, 61, .15), transparent 85%);
+}
+#beamRed {
+  position: absolute; left: -260px; width: 1500px; top: -760px; height: 1600px; opacity: 0;
+  background: radial-gradient(40% 46% at 50% 0%, rgba(176, 33, 58, .7), transparent 74%);
+}
+#vignette { position: absolute; inset: 0; background: radial-gradient(130% 90% at 46% 45%, transparent 60%, rgba(0, 0, 0, .45)); pointer-events: none; }
+
+/* ---------------------------------------------------------------- метка, заголовок */
+#chip { position: absolute; left: 60px; top: 228px; width: 860px; text-align: center; z-index: 40; }
+#chip span {
+  display: inline-flex; align-items: center; gap: 14px; height: 62px; padding: 0 28px 0 22px; border-radius: 31px;
+  background: rgba(27, 29, 42, .82); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .14);
+  font: 600 40px/1 "Roboto Condensed", sans-serif; letter-spacing: .02em; color: var(--hall-text);
+}
+#chip span i { width: 14px; height: 14px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 0 5px rgba(242, 179, 61, .25); }
+
+#hl { position: absolute; left: 60px; top: 304px; width: 860px; text-align: center; z-index: 40; }
+#hl h1 {
+  display: inline-block; margin: 0; white-space: nowrap;
+  font: 700 68px/1.06 "Roboto Condensed", sans-serif; letter-spacing: -.003em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, .45);
+}
+#hl h1 .w { display: inline-block; }
+#hl p { margin: 12px auto 0; max-width: 840px; font: 500 40px/1.22 Inter, sans-serif; color: #c4c6d3; text-shadow: 0 2px 14px rgba(0, 0, 0, .5); }
+
+/* ---------------------------------------------------------------- субтитры */
+#subs { position: absolute; left: 60px; width: 860px; bottom: 440px; text-align: center; z-index: 60; }
+#subs .box {
+  display: inline-block; position: relative; max-width: 840px;
+  padding: 16px 32px 20px 44px; border-radius: 28px;
+  background: rgba(17, 18, 27, .9);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .13), 0 22px 50px rgba(0, 0, 0, .45);
+  font: 700 46px/1.22 "Roboto Condensed", sans-serif; color: var(--hall-text); text-align: center;
+  transform-origin: 50% 100%;
+}
+#subs .box::before { content: ""; position: absolute; left: 16px; top: 20px; bottom: 22px; width: 8px; border-radius: 4px; background: var(--curtain); }
+#subs .box::after { content: ""; position: absolute; left: 30%; right: 30%; top: 0; height: 3px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(242, 179, 61, .9), transparent); }
+#subs .w { display: inline-block; position: relative; isolation: isolate; }
+#subs .w u {
+  position: absolute; left: -4px; right: -4px; bottom: 4px; height: 16px; z-index: -1;
+  background: var(--curtain); border-radius: 4px; transform-origin: 0 50%; transform: scaleX(0);
+}
+
+/* ---------------------------------------------------------------- курсор */
+#cursor { position: absolute; left: 0; top: 0; width: 64px; height: 64px; z-index: 80; display: none; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }
+#ring { position: absolute; z-index: 79; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 6px solid var(--lamp); display: none; }
+
+/* ---------------------------------------------------------------- окно браузера */
+.win {
+  position: absolute; left: 60px; top: 512px; width: 860px; height: 770px; border-radius: 26px; overflow: hidden;
+  background: #0f1016; box-shadow: 0 0 0 2px rgba(255, 255, 255, .09), 0 40px 90px rgba(0, 0, 0, .55);
+  transform-origin: 50% 50%;
+}
+.win .top { height: 64px; display: flex; align-items: flex-end; padding: 0 16px; gap: 6px; background: #1c1e2a; }
+.win .dots { display: flex; gap: 10px; align-self: center; margin-right: 12px; }
+.win .dots i { width: 16px; height: 16px; border-radius: 50%; background: #3b3e52; }
+.win .tab {
+  height: 50px; padding: 0 20px; border-radius: 14px 14px 0 0; display: flex; align-items: center; gap: 12px;
+  font: 500 24px/1 Inter, sans-serif; color: #dfe0e8; white-space: nowrap; overflow: hidden; background: #2a2d3c; flex: none;
+}
+.win .tab b { width: 22px; height: 22px; border-radius: 6px; background: #5b5f78; flex: none; }
+.win .tab.bad { background: #3a1f2a; color: #ffb3bf; }
+.win .tab.bad b { background: #e04a60; }
+.win .addr { height: 64px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #2a2d3c; }
+.win .nav { display: flex; gap: 14px; color: #8c8fa3; font: 600 28px/1 Inter; }
+.win .url {
+  flex: 1; height: 46px; border-radius: 23px; background: #14151e; display: flex; align-items: center; padding: 0 22px;
+  font: 500 25px/1 Inter, sans-serif; color: #c9cbd6; white-space: nowrap; overflow: hidden;
+}
+.win .url.bad { color: #ff8a9b; box-shadow: inset 0 0 0 2px rgba(224, 74, 96, .6); }
+.win .ext { width: 46px; height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, .06); }
+.win .ext img { width: 32px; height: 32px; }
+.win .body { position: absolute; left: 0; right: 0; top: 128px; bottom: 0; overflow: hidden; }
+.page { position: absolute; inset: 0; padding: 20px; }
+
+/* ---------------------------------------------------------------- плеер */
+.player { position: relative; width: 820px; height: 461px; border-radius: 16px; overflow: hidden; background: #000; flex: none; }
+.film { position: absolute; inset: 0; background: linear-gradient(#24183f 0%, #7d3558 42%, #ea9a5b 74%, #f6c77c 100%); overflow: hidden; }
+.film .sun { position: absolute; width: 34%; aspect-ratio: 1; left: 33%; top: 46%; border-radius: 50%; background: radial-gradient(circle, #ffe7b5 0%, #f7b25d 52%, rgba(247, 178, 93, 0) 71%); }
+.film .m1 { position: absolute; left: -12%; width: 124%; bottom: 0; height: 48%; background: #4a2550; clip-path: polygon(0 62%, 10% 34%, 22% 56%, 36% 16%, 50% 50%, 62% 26%, 76% 58%, 88% 32%, 100% 52%, 100% 100%, 0 100%); }
+.film .m2 { position: absolute; left: -12%; width: 124%; bottom: 0; height: 30%; background: #1c1128; clip-path: polygon(0 40%, 14% 70%, 30% 30%, 44% 64%, 58% 36%, 72% 68%, 86% 28%, 100% 58%, 100% 100%, 0 100%); }
+.film.f2 { filter: hue-rotate(150deg) saturate(.9); }
+.film.f3 { filter: hue-rotate(250deg); }
+.film.f4 { filter: hue-rotate(60deg) saturate(.8) brightness(.95); }
+.adv {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: linear-gradient(135deg, #ff2d87, #ff8a00); color: #fff; text-align: center;
+  font: 800 72px/1 "Roboto Condensed", sans-serif; letter-spacing: .01em;
+}
+.adv small { font: 800 34px/1 Inter, sans-serif; background: #fff; color: #e0177a; padding: 10px 20px; border-radius: 12px; }
+.adv.a2 { background: linear-gradient(135deg, #00c2ff, #6a00ff); }
+.adv.a2 small { color: #5a1ad6; }
+.badge-ad { position: absolute; left: 18px; bottom: 30px; background: #f5c518; color: #111; font: 700 25px/1 Inter; padding: 8px 12px; border-radius: 7px; }
+.skip {
+  position: absolute; right: 0; bottom: 70px; display: flex; gap: 12px; align-items: center;
+  background: rgba(0, 0, 0, .75); color: #fff; font: 600 30px/1 Inter; padding: 16px 24px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35);
+}
+.skip.wait { color: #bbb; font-size: 26px; }
+.prog { position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: rgba(255, 255, 255, .25); }
+.prog i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #e8343f; }
+.prog.ad i { background: #f5c518; }
+.prog em { position: absolute; top: -3px; width: 10px; height: 15px; margin-left: -5px; border-radius: 3px; background: #f5c518; }
+.bigicon { position: absolute; left: 50%; top: 50%; width: 132px; height: 132px; margin: -66px; border-radius: 50%; background: rgba(0, 0, 0, .6); display: flex; align-items: center; justify-content: center; }
+.bigicon svg { width: 64px; height: 64px; }
+.pchips { position: absolute; left: 18px; top: 18px; display: flex; gap: 10px; }
+.pchip { display: inline-flex; align-items: center; gap: 10px; background: rgba(0, 0, 0, .66); color: #fff; font: 600 28px/1 Inter; padding: 10px 16px; border-radius: 12px; }
+.pchip svg { width: 32px; height: 32px; }
+.ok { position: absolute; right: 18px; top: 18px; display: inline-flex; align-items: center; gap: 10px; background: #1f7a4a; color: #fff; font: 600 26px/1 Inter; padding: 10px 16px; border-radius: 12px; }
+.ok svg { width: 28px; height: 28px; }
+.dim { position: absolute; inset: 0; background: rgba(0, 0, 0, .62); }
+
+/* ---------------------------------------------------------------- видеохостинг (макет) */
+.vline { height: 22px; border-radius: 11px; background: #2a2c38; }
+.vt { margin: 18px 0 8px; font: 700 32px/1.15 Inter; color: #f1f1f4; }
+.vmeta { display: flex; gap: 14px; align-items: center; color: #9a9caf; font: 500 24px/1 Inter; }
+.vmeta b { width: 48px; height: 48px; border-radius: 50%; background: #44475c; }
+.feed { position: absolute; inset: 0; padding: 20px; }
+.coll { overflow: hidden; transform-origin: 50% 0; }
+.mast { height: 104px; margin-bottom: 16px; border-radius: 16px; display: flex; align-items: center; gap: 18px; padding: 0 24px; background: linear-gradient(90deg, #0f8f86, #2563eb); font: 700 32px/1.1 Inter; color: #fff; }
+.mast i { font-style: normal; font: 700 22px/1 Inter; background: #f5c518; color: #111; padding: 6px 10px; border-radius: 6px; }
+.frow { display: flex; gap: 18px; }
+.fl { width: 520px; flex: none; }
+.fr { flex: 1; }
+.mini { position: relative; width: 520px; height: 292px; border-radius: 14px; overflow: hidden; }
+.shelf { height: 150px; margin-top: 14px; border-radius: 14px; background: #1b1c25; padding: 14px; display: flex; gap: 12px; }
+.shelf .pi { flex: 1; border-radius: 10px; background: linear-gradient(160deg, #3a3e57, #262838); position: relative; }
+.shelf .pi:nth-child(2) { background: linear-gradient(160deg, #5a3a2a, #2a1f1a); }
+.adtag { position: absolute; left: 10px; top: 10px; font: 700 20px/1 Inter; background: #f5c518; color: #111; padding: 5px 8px; border-radius: 5px; }
+.rec { height: 112px; margin-bottom: 12px; display: flex; gap: 10px; }
+.rec .th { width: 130px; height: 112px; border-radius: 10px; flex: none; position: relative; overflow: hidden; }
+.rec .tx { flex: 1; display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+.rec .tx i { display: block; height: 16px; border-radius: 8px; background: #2c2e3a; }
+.rec.adr { background: #20212c; border-radius: 12px; padding: 0; }
+.rec.adr .th { background: linear-gradient(135deg, #ff2d87, #ff8a00); }
+
+/* ---------------------------------------------------------------- код */
+.code {
+  position: absolute; left: 80px; width: 820px; top: 640px; border-radius: 24px; overflow: hidden;
+  background: #0d0e14; box-shadow: 0 0 0 2px rgba(255, 255, 255, .1), 0 40px 90px rgba(0, 0, 0, .6);
+  font: 500 32px/1.5 "JetBrains Mono", monospace; color: #d6d8e3;
+}
+.code .ch { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 24px; background: #1a1c27; font: 500 24px/1 "JetBrains Mono"; color: #8d90a6; }
+.code .cb { padding: 20px 30px 26px; }
+.code .ln { position: relative; white-space: pre; overflow: hidden; height: 48px; }
+.code .ln.ad { color: #ffb0bc; }
+.code .ln s { position: absolute; left: 0; top: 50%; height: 5px; margin-top: -2px; background: var(--curtain-d); border-radius: 3px; text-decoration: none; }
+.code .k { color: #f2b33d; }
+.code .str { color: #9fd38a; }
+.code .dimc { color: #6d7086; }
+
+/* ---------------------------------------------------------------- киносайт (макет) */
+.ksite { position: absolute; inset: 0; padding: 16px 20px; background: #101018; }
+.khead { height: 56px; display: flex; align-items: center; gap: 22px; margin-bottom: 12px; }
+.klogo { font: 800 36px/1 "Roboto Condensed"; letter-spacing: .04em; color: #f2b33d; }
+.knav { display: flex; gap: 14px; }
+.knav i { width: 90px; height: 16px; border-radius: 8px; background: #2a2b38; }
+.teaser { height: 78px; margin-bottom: 12px; border-radius: 12px; display: flex; gap: 12px; }
+.teaser div { flex: 1; border-radius: 12px; display: flex; align-items: center; justify-content: center; font: 800 26px/1.1 Inter; color: #fff; text-align: center; padding: 0 10px; }
+.teaser div:nth-child(1) { background: linear-gradient(135deg, #e11d48, #f97316); }
+.teaser div:nth-child(2) { background: linear-gradient(135deg, #7c3aed, #db2777); }
+.fakes { display: flex; gap: 14px; margin-top: 14px; height: 92px; }
+.fake { flex: 1; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 12px; font: 800 34px/1 "Roboto Condensed"; color: #fff; letter-spacing: .02em; }
+.fake svg { width: 34px; height: 34px; }
+.fake.g { background: linear-gradient(180deg, #22c55e, #15803d); }
+.fake.o { background: linear-gradient(180deg, #fb923c, #c2410c); }
+.fake.b { background: linear-gradient(180deg, #3b82f6, #1d4ed8); }
+.glass {
+  position: absolute; inset: 0; border-radius: 16px;
+  background: repeating-linear-gradient(135deg, rgba(120, 200, 255, .22) 0 14px, rgba(120, 200, 255, .06) 14px 30px);
+  box-shadow: inset 0 0 0 4px rgba(120, 200, 255, .75);
+  display: flex; align-items: flex-start; justify-content: center; padding-top: 22px;
+}
+.glass span { font: 700 28px/1 Inter; color: #062033; background: #9fdcff; padding: 10px 16px; border-radius: 10px; }
+.popwin {
+  position: absolute; width: 320px; height: 200px; border-radius: 16px; overflow: hidden;
+  background: #fff; box-shadow: 0 24px 50px rgba(0, 0, 0, .55);
+}
+.popwin .pt { height: 38px; background: #e6e7ee; display: flex; align-items: center; gap: 8px; padding: 0 12px; font: 600 18px/1 Inter; color: #444; }
+.popwin .pt i { width: 11px; height: 11px; border-radius: 50%; background: #c4c6d0; }
+.popwin .pb { position: absolute; left: 0; right: 0; top: 38px; bottom: 0; display: flex; align-items: center; justify-content: center; font: 800 30px/1.05 "Roboto Condensed"; color: #fff; text-align: center; padding: 10px; }
+.stamp {
+  position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px; border-radius: 50%;
+  border: 8px solid var(--curtain-d); background: rgba(176, 33, 58, .18); display: flex; align-items: center; justify-content: center;
+}
+.stamp svg { width: 70px; height: 70px; }
+.pctl { position: absolute; left: 80px; width: 820px; top: 1000px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.pctl span { display: inline-flex; align-items: center; gap: 12px; height: 70px; padding: 0 24px; border-radius: 35px; background: #f3f1ea; color: #1b1d2a; font: 600 32px/1 Inter; box-shadow: 0 14px 30px rgba(0, 0, 0, .4); }
+.pctl svg { width: 34px; height: 34px; }
+
+/* ---------------------------------------------------------------- страница блокировки внутри окна */
+.bpwrap { position: absolute; inset: 0; background: #eef0f4; overflow: hidden; }
+.bp { position: absolute; left: 0; top: 0; transform-origin: 0 0; min-height: 0 !important; }
+
+/* ---------------------------------------------------------------- popup */
+.ppview {
+  position: absolute; left: 60px; top: 500px; width: 860px; height: 810px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%);
+}
+.ppcam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.ppframe { position: absolute; left: 0; top: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .12), 0 30px 70px rgba(0, 0, 0, .55); }
+.pp { position: relative; font-family: var(--text); }
+.pp { --text: Inter, system-ui, sans-serif; }
+.pp * { transition: none !important; }
+.phone {
+  position: absolute; left: 207px; top: 500px; width: 566px; height: 1060px; border-radius: 84px;
+  background: #07080c; box-shadow: 0 0 0 3px #2c2f3f, 0 40px 90px rgba(0, 0, 0, .6); padding: 22px;
+}
+.phone .scr { position: relative; width: 100%; height: 100%; border-radius: 64px; overflow: hidden; background: #14151e; }
+.phone .notch { position: absolute; left: 50%; top: 18px; width: 150px; height: 40px; margin-left: -75px; border-radius: 20px; background: #000; z-index: 5; }
+.phone .ffbar { position: absolute; left: 0; right: 0; top: 0; height: 120px; background: #1c1e2a; z-index: 3; display: flex; align-items: flex-end; padding: 0 28px 16px; gap: 14px; font: 600 26px/1 Inter; color: #c9cbd6; }
+
+/* ---------------------------------------------------------------- приватность, установка, финал */
+.prow { position: absolute; left: 150px; width: 700px; height: 120px; display: flex; align-items: center; gap: 34px; font: 700 66px/1 "Roboto Condensed"; }
+.prow .ic { width: 110px; height: 110px; border-radius: 28px; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .12); display: flex; align-items: center; justify-content: center; flex: none; }
+.prow .ic svg { width: 64px; height: 64px; }
+.prow .cut { position: absolute; left: -20px; top: 50%; height: 12px; margin-top: -6px; border-radius: 6px; background: var(--curtain-d); transform-origin: 0 50%; box-shadow: 0 0 22px rgba(224, 74, 96, .6); }
+.pnote { position: absolute; left: 80px; width: 820px; top: 1120px; text-align: center; font: 500 40px/1.3 Inter; color: #c4c6d3; }
+.term {
+  position: absolute; left: 60px; top: 520px; width: 860px; height: 700px; border-radius: 26px; overflow: hidden;
+  background: #0b0c11; box-shadow: 0 0 0 2px rgba(255, 255, 255, .1), 0 40px 90px rgba(0, 0, 0, .6);
+}
+.term .th { height: 60px; display: flex; align-items: center; gap: 10px; padding: 0 22px; background: #1a1c27; font: 500 24px/1 Inter; color: #8d90a6; }
+.term .th i { width: 16px; height: 16px; border-radius: 50%; background: #3b3e52; }
+.term .th span { margin-left: 16px; }
+.term .tb { padding: 28px 34px; font: 500 40px/1.38 "JetBrains Mono", monospace; color: #e6e7ee; white-space: pre-wrap; word-break: break-all; }
+.term .pr { color: var(--lamp); }
+.term .cur { display: inline-block; width: 22px; height: 44px; vertical-align: -8px; background: var(--lamp); }
+.term .out { font-size: 30px; line-height: 1.45; word-break: normal; color: #c9cbd6; margin-top: 18px; }
+.term .out b { color: #4ade80; }
+.cta-logo { position: absolute; left: 380px; top: 470px; width: 220px; height: 220px; }
+.cta-t { position: absolute; left: 60px; width: 860px; text-align: center; }
+.pill-url { display: inline-block; padding: 18px 30px; border-radius: 18px; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .14); font: 600 40px/1 "JetBrains Mono", monospace; color: #f3f1ea; }
+.pill-cta { display: inline-flex; align-items: center; gap: 16px; padding: 22px 40px; border-radius: 44px; background: var(--curtain); color: #fff; font: 700 56px/1 "Roboto Condensed", sans-serif; box-shadow: 0 18px 50px rgba(176, 33, 58, .5); }
+.pill-cta svg { width: 46px; height: 46px; }
+
+/* ---------------------------------------------------------------- хук: реклама */
+.ad { position: absolute; border-radius: 18px; overflow: hidden; box-shadow: 0 26px 60px rgba(0, 0, 0, .55); transform-origin: 50% 50%; }
+.ad-prize { width: 560px; height: 300px; background: #fff; color: #1b1d2a; }
+.ad-prize .t { height: 78px; background: #e11d48; color: #fff; display: flex; align-items: center; padding: 0 26px; font: 800 40px/1 "Roboto Condensed"; letter-spacing: .02em; }
+.ad-prize .b { padding: 20px 26px; font: 600 30px/1.2 Inter; }
+.ad-prize .btn { display: inline-block; margin-top: 18px; background: #16a34a; color: #fff; font: 800 34px/1 "Roboto Condensed"; padding: 18px 36px; border-radius: 12px; }
+.ad-sale { width: 440px; height: 190px; background: linear-gradient(135deg, #ff00a8, #ffd000); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font: 900 80px/1 "Roboto Condensed"; text-shadow: 0 4px 0 rgba(0, 0, 0, .2); }
+.ad-sale small { font: 800 30px/1 Inter; letter-spacing: .1em; }
+.ad-watch { width: 470px; height: 124px; background: linear-gradient(180deg, #22c55e, #15803d); display: flex; align-items: center; justify-content: center; gap: 18px; color: #fff; font: 900 54px/1 "Roboto Condensed"; letter-spacing: .03em; }
+.ad-watch svg { width: 50px; height: 50px; }
+.ad-tab { width: 400px; height: 250px; background: #fff; }
+.ad-tab .pt { height: 42px; background: #e6e7ee; display: flex; align-items: center; gap: 8px; padding: 0 14px; font: 600 20px/1 Inter; color: #444; }
+.ad-tab .pt i { width: 12px; height: 12px; border-radius: 50%; background: #c4c6d0; }
+.ad-tab .pb { position: absolute; left: 0; right: 0; top: 42px; bottom: 0; background: linear-gradient(135deg, #7c3aed, #ec4899); display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; font: 900 44px/1.02 "Roboto Condensed"; padding: 16px; }
+.ad-notif { width: 540px; height: 170px; background: #fff; color: #1b1d2a; padding: 22px 26px; font: 600 30px/1.2 Inter; }
+.ad-notif .row { display: flex; gap: 14px; margin-top: 18px; }
+.ad-notif .row span { padding: 12px 22px; border-radius: 10px; font: 700 26px/1 Inter; background: #e5e7ef; }
+.ad-notif .row span:first-child { background: #2563eb; color: #fff; }
+.ad-teaser { width: 490px; height: 200px; background: #fff; display: flex; gap: 18px; padding: 16px; color: #1b1d2a; font: 800 34px/1.12 "Roboto Condensed"; }
+.ad-teaser .im { width: 168px; flex: none; border-radius: 12px; background: linear-gradient(160deg, #f59e0b, #b91c1c); }
+.ad-dl { width: 420px; height: 118px; background: linear-gradient(180deg, #fb923c, #c2410c); display: flex; align-items: center; justify-content: center; gap: 16px; color: #fff; font: 900 46px/1 "Roboto Condensed"; }
+.ad-dl svg { width: 44px; height: 44px; }
+.ad-upd { width: 520px; height: 210px; background: #fef3c7; color: #78350f; padding: 24px 28px; font: 800 38px/1.15 "Roboto Condensed"; }
+.ad-upd .btn { display: inline-block; margin-top: 16px; background: #d97706; color: #fff; font: 800 30px/1 Inter; padding: 14px 26px; border-radius: 10px; }
+.scrim { position: absolute; inset: 0; background: #0b0c12; opacity: 0; }
+.bigswitch { position: absolute; left: 490px; top: 900px; width: 0; height: 0; }
+.bigswitch .pp-power { position: absolute; left: -21px; top: -12px; transform-origin: 21px 12px; }
+.logo-wrap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.wordmark { position: absolute; left: 60px; width: 860px; text-align: center; font: 700 124px/1 "Roboto Condensed"; letter-spacing: .005em; }
+.tagline { position: absolute; left: 60px; width: 860px; text-align: center; font: 500 44px/1.2 Inter; color: #c4c6d3; }
+.domains { position: absolute; left: 60px; width: 860px; text-align: center; }
+.dom-main { font: 700 112px/1 "Roboto Condensed"; }
+.dom-tag { display: inline-block; margin-top: 18px; padding: 12px 22px; border-radius: 26px; background: rgba(242, 179, 61, .16); color: var(--lamp); box-shadow: inset 0 0 0 2px rgba(242, 179, 61, .45); font: 600 38px/1 Inter; }
+.dom-grid { position: absolute; left: 110px; width: 760px; top: 830px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 30px; }
+.dom-grid span { display: flex; align-items: center; gap: 16px; font: 600 54px/1.1 "Roboto Condensed"; color: #e9e9ef; }
+.dom-grid span i { width: 14px; height: 14px; border-radius: 4px; background: var(--curtain-d); flex: none; }
+.dom-auto { position: absolute; left: 80px; width: 820px; top: 1150px; text-align: center; font: 500 40px/1.25 Inter; color: #c4c6d3; }
+.dom-auto b { color: var(--hall-text); font-weight: 700; }

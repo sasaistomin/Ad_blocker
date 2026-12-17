@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Ad Blocker — обложка</title>
+  <link rel="stylesheet" href="vendor/popup.scoped.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/markup.js"></script>
+  <script src="data.js"></script>
+  <style>
+    #cv { position: absolute; inset: 0; }
+    .cv-ad { position: absolute; opacity: .55; filter: blur(1.5px) saturate(.9); }
+    .cv-title { position: absolute; left: 60px; width: 860px; text-align: center; font: 800 150px/0.98 "Roboto Condensed", sans-serif; letter-spacing: -.01em; }
+    .cv-strike { position: relative; display: inline-block; }
+    .cv-strike::after { content: ""; position: absolute; left: -14px; right: -14px; top: 52%; height: 22px; border-radius: 11px; background: #b0213a; transform: rotate(-7deg); box-shadow: 0 0 40px rgba(176, 33, 58, .7); }
+    .cv-sub { position: absolute; left: 60px; width: 860px; text-align: center; font: 600 46px/1.2 Inter, sans-serif; color: #c4c6d3; }
+    .cv-pop { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .cv-brand { position: absolute; left: 60px; width: 860px; display: flex; align-items: center; justify-content: center; gap: 26px; }
+    .cv-brand img { width: 120px; height: 120px; }
+    .cv-brand div { font: 700 88px/1 "Roboto Condensed", sans-serif; white-space: nowrap; }
+    .cv-brand small { display: block; font: 600 38px/1.2 Inter, sans-serif; color: #f2b33d; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div id="stage"></div>
+  <script>
+    'use strict';
+    (async () => {
+      const stage = document.getElementById('stage');
+      const h = (tag, cls, p, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; p.appendChild(e); return e; };
+      // шрифты — те же, что в ролике
+      const CYR = 'U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116', LAT = 'U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2212';
+      let css = '';
+      for (const [f, n] of [['Roboto Condensed', 'roboto-condensed'], ['Inter', 'inter']]) for (const w of [400, 500, 600, 700, 800])
+        for (const [s, r] of [['cyrillic', CYR], ['latin', LAT]]) css += `@font-face{font-family:"${f}";font-weight:${w};src:url(fonts/${n}-${s}-${w}-normal.woff2);unicode-range:${r}}`;
+      h('style', '', document.head, css);
+
+      h('div', '', stage).id = 'bg';
+      const beam = h('div', '', stage); beam.id = 'beam'; beam.style.opacity = 1;
+      const cv = h('div', '', stage); cv.id = 'cv';
+      // реклама на заднем плане
+      [['ad ad-prize', 'ВЫ ВЫИГРАЛИ ПРИЗ!', -40, 740, -10], ['ad ad-sale', '−90%<small>СКИДКА</small>', 620, 730, 9], ['ad ad-watch', 'СМОТРЕТЬ', -60, 1330, -6], ['ad ad-dl', 'СКАЧАТЬ', 640, 1380, 7]]
+        .forEach(([c, t, x, y, r]) => {
+          const e = h('div', c + ' cv-ad', cv, c.includes('prize') ? `<div class="t">${t}</div><div class="b">Нажмите, чтобы забрать</div>` : t);
+          e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.transform = `rotate(${r}deg)`;
+        });
+      // настоящий popup: экран сайта светится
+      const wrap = h('div', 'cv-pop', cv);
+      const fr = h('div', 'ppframe', wrap);
+      fr.style.position = 'relative';
+      const pp = h('div', 'pp dark', fr, window.POPUP_HTML);
+      const q = (s) => pp.querySelector(s);
+      q('#opt-enabled').checked = true;
+      q('.power-track').style.background = 'var(--curtain)';
+      q('.power-knob').style.transform = 'translateX(18px)';
+      q('#screen').dataset.state = 'on'; q('.screen-light').style.opacity = 1;
+      q('#site-kind').textContent = 'Киносайт'; q('#site-host').textContent = 'uakinogo.io';
+      q('#site-state').textContent = 'Защищено профилем UAKinoGo';
+      pp.querySelectorAll('#site-mode button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === 'auto')));
+      pp.querySelectorAll('#stats-scope button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.scope === 'tab')));
+      const C = { requests: 148, elements: 23, popups: 6, ads: 7 }, tot = 184;
+      for (const k in C) { q('#st-' + k).textContent = C[k]; q(`#mix [data-k="${k}"]`).style.width = C[k] / tot * 100 + '%'; }
+      ['youtube', 'movies'].forEach((k) => { q('#opt-' + k).checked = true; });
+      q('#version').textContent = 'v' + window.EXT_VERSION;
+      q('.bar-name').textContent = window.BRAND;
+      // показываем верх popup: шапка, экран, счётчики
+      fr.style.height = '428px';
+      wrap.style.transform = 'translate(220px, 760px) scale(1.5) rotate(-2deg)';
+
+      const t1 = h('div', 'cv-title', cv, '<span class="cv-strike">Реклама?</span>'); t1.style.top = '300px';
+      const t2 = h('div', 'cv-title', cv, 'Щёлк — <span class="acc">и нет.</span>'); t2.style.top = '450px'; t2.style.fontSize = '128px';
+      const sub = h('div', 'cv-sub', cv, 'YouTube и сайты с фильмами'); sub.style.top = '600px';
+      const br = h('div', 'cv-brand', cv, '<img src="vendor/icon.svg" alt=""><div></div>');
+      br.lastChild.innerHTML = window.BRAND + '<small>для Firefox · бесплатно</small>';
+      br.style.top = '1500px';
+      h('div', '', stage).id = 'vignette';
+
+      for (const f of ['Roboto Condensed', 'Inter']) for (const w of [400, 600, 700, 800]) await document.fonts.load(`${w} 40px "${f}"`, 'Аa');
+      await document.fonts.ready;
+      await Promise.all([...document.images].map((im) => (im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; }))));
+      window.coverReady = true;
+    })();
+  </script>
+</body>
+</html>
